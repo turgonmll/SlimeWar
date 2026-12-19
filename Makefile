@@ -3,6 +3,7 @@
 # (slimewar), all Rust.
 #   make               build all three into build/
 #   make test          run the tests (no window is opened)
+#   make linux         pack the Linux build as build/SlimeWar-linux.tar.gz
 #   make windows       build the Windows version into build/win/ plus a zip
 #   make android       build build/SlimeWar.apk (Android SDK and NDK needed)
 #   make android-install  ...and install it on the phone over USB (adb)
@@ -51,6 +52,17 @@ art:
 $(BUILD) $(WIN):
 	mkdir -p $@
 
+# --- Linux download: the three programs side by side (the window finds the
+# engines next to itself). Needs glibc 2.35 or newer (Ubuntu 22.04, Debian 12).
+linux: $(BUILD)/SlimeWar-linux.tar.gz
+
+$(BUILD)/SlimeWar-linux.tar.gz: $(BUILD)/slimewar $(BUILD)/mike-engine $(BUILD)/claude-engine COPYING
+	rm -rf $(BUILD)/tar && mkdir -p $(BUILD)/tar/SlimeWar
+	cp $^ $(BUILD)/tar/SlimeWar/
+	printf 'SlimeWar\n\nRun ./slimewar to play. Keep mike-engine and claude-engine (the AIs)\nin the same folder. Needs a 64-bit PC with glibc 2.35 or newer\n(Ubuntu 22.04, Debian 12, Fedora 36 or later).\nLogs: ~/.local/state/slimewar/\n' > $(BUILD)/tar/SlimeWar/README.txt
+	rm -f $@ && tar -czf $@ --owner=0 --group=0 -C $(BUILD)/tar SlimeWar
+	rm -rf $(BUILD)/tar
+
 # --- Windows (cross-built with MinGW-w64; each program is a single .exe file)
 windows: $(WIN)/mike-engine.exe $(WIN)/claude-engine.exe $(WIN)/slimewar.exe $(BUILD)/SlimeWar-windows.zip
 
@@ -96,4 +108,4 @@ install: all
 clean:
 	rm -rf $(BUILD)
 
-.PHONY: all art windows android android-install test install clean
+.PHONY: all art linux windows android android-install test install clean

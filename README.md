@@ -26,6 +26,10 @@ make                 # builds build/slimewar (window), build/mike-engine (Mike 2
 build/slimewar
 ```
 
+`make linux` packs the three programs as `build/SlimeWar-linux.tar.gz`
+(the download on the releases page; needs glibc 2.35 or newer, e.g. Ubuntu
+22.04 or Debian 12).
+
 `./install.sh` installs it for your user (`slimewar` command plus a menu entry
 under Games); `./install.sh --uninstall` removes it.
 
