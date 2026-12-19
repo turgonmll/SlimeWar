@@ -1,0 +1,22 @@
+[package]
+name = "slimewar"
+version = "1.5.0"
+edition = "2024"
+description = "SlimeWar game window (the AIs are separate UAI programs, or built in on Android)"
+license = "GPL-2.0-or-later"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+# The AIs inside the program instead of separate engines (Android):
+# Claude's and Mike 2007 (the 2007 AI ported to Rust)
+builtin-ai = ["dep:claude-ataxx", "dep:mike2007"]
+
+[dependencies]
+claude-ataxx = { path = "../claude-ai", optional = true }
+mike2007 = { path = "../mike2007", optional = true }
+eframe = { version = "0.38.0", default-features = false, features = ["default_fonts", "glow", "persistence", "wayland", "x11"] }
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+serde = { version = "1.0.229", features = ["derive"] }

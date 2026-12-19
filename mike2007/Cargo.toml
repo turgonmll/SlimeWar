@@ -1,0 +1,12 @@
+[package]
+name = "mike2007"
+version = "1.4.0"
+edition = "2024"
+authors = ["Michael Levin (2007 AI)", "Claude (2026 Rust port)"]
+license = "GPL-2.0-or-later"
+description = "Michael Levin's 2007 SlimeWar AI, ported from C to Rust"
+publish = false
+
+[[bin]]
+name = "mike-engine"
+path = "src/bin/mike-engine.rs"

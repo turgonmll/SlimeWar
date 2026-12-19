@@ -1,0 +1,8 @@
+build/
+target/
+# the original 2007 download: it holds Chrono Trigger sprites (kept locally, never committed)
+SlimeWar1.4beta.zip
+# settings and game logs from ./play.sh
+play/
+# notes for Claude Code: kept locally, not published
+CLAUDE.md

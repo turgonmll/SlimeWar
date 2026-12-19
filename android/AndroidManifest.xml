@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SlimeWar for Android: one native library run by Android's own
+     NativeActivity, so there is no Java code (hasCode="false"). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.slimewar.game"
+    android:versionCode="1"
+    android:versionName="1.5.0">
+
+    <!-- target 34: the system keeps the status and navigation bars outside
+         the game's window (35 and up would draw the game under them) -->
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+    <uses-feature android:glEsVersion="0x00020000" android:required="true" />
+
+    <application
+        android:label="SlimeWar"
+        android:icon="@mipmap/ic_launcher"
+        android:hasCode="false"
+        android:extractNativeLibs="false"
+        android:appCategory="game"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+        <!-- configChanges: turning the phone only resizes the window; the
+             game keeps running instead of the app being restarted -->
+        <activity
+            android:name="android.app.NativeActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection">
+            <meta-data android:name="android.app.lib_name" android:value="slimewar_android" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

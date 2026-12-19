@@ -1,0 +1,20 @@
+# One Rust workspace for SlimeWar's Rust parts: one target/ folder, one
+# Cargo.lock, one rustfmt.toml. (The 2007 AI in src/ is C: see the Makefile.)
+[workspace]
+resolver = "3"
+members = ["gui", "claude-ai", "mike2007", "android", "art"]
+# The Android crate only builds for Android (android/build.sh, make android);
+# art only runs when the pictures change (make art)
+default-members = ["gui", "claude-ai", "mike2007"]
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1
+
+# The AI programs (claude-engine, claude-match, mike-engine...): a panic in
+# the search thread ends the program at once instead of leaving it hanging,
+# so the window sees the engine quit.
+[profile.engine]
+inherits = "release"
+panic = "abort"

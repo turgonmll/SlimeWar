@@ -1,0 +1,19 @@
+[package]
+name = "slimewar-android"
+version = "1.5.0"
+edition = "2024"
+description = "SlimeWar for Android: the game window with Claude's AI built in"
+license = "GPL-2.0-or-later"
+publish = false
+
+# libslimewar_android.so, which Android's NativeActivity loads
+[lib]
+name = "slimewar_android"
+crate-type = ["cdylib"]
+
+[dependencies]
+slimewar = { path = "../gui", features = ["builtin-ai"] }
+eframe = { version = "0.38.0", default-features = false, features = ["android-native-activity", "default_fonts", "glow", "persistence"] }
+winit = { version = "0.30", default-features = false, features = ["android-native-activity"] }
+android_logger = "0.15"
+log = "0.4"

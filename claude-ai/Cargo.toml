@@ -1,0 +1,22 @@
+[package]
+name = "claude-ataxx"
+version = "0.3.0"
+edition = "2024"
+license = "GPL-2.0-or-later"
+description = "Claude's Ataxx engine for SlimeWar (UAI), written independently of the 2007 SlimeWar AI"
+
+[[bin]]
+name = "claude-engine"
+path = "src/main.rs"
+
+[[bin]]
+name = "claude-match"
+path = "src/bin/match.rs"
+
+[[bin]]
+name = "claude-datagen"
+path = "src/bin/datagen.rs"
+
+[[bin]]
+name = "claude-train"
+path = "src/bin/train.rs"
