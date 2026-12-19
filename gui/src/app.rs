@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
-pub const SLIME_NAMES: [&str; 2] = ["Crono", "Magus"];
+pub const SLIME_NAMES: [&str; 2] = ["Player 1", "Player 2"];
 
 /// A phone or tablet: tap controls instead of keys, only the built-in AI.
 const TOUCH: bool = cfg!(target_os = "android");
@@ -450,7 +450,9 @@ impl App {
         let won: Side = if x > o { 1 } else { 2 };
         let lost = other(won);
         let name = |s: Side| {
-            format!("{}{}", SLIME_NAMES[s as usize - 1], if self.player(s).computer { "Computer" } else { "Human" })
+            // one word, as the 2007 log had it: Player1Computer
+            let who = SLIME_NAMES[s as usize - 1].replace(' ', "");
+            format!("{who}{}", if self.player(s).computer { "Computer" } else { "Human" })
         };
         let verb = match outcome {
             Outcome::Winner(_) => " beat ",
@@ -1687,7 +1689,6 @@ fn player_setup(ui: &mut egui::Ui, i: usize, p: &mut PlayerCfg, sprite: Option<&
                 ui.add(sp.icon(30.0));
             }
             ui.label(widgets::title(ui, SLIME_NAMES[i], 18.0));
-            ui.label(RichText::new(format!("Player {}", i + 1)).color(ui.visuals().weak_text_color()));
         });
         ui.add_space(4.0);
         let mut who = p.opponent();

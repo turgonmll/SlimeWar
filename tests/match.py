@@ -191,7 +191,7 @@ def main():
             board = Board(w, h)
             board.cells = [row[:] for row in opening.cells]
             board.side = opening.side
-            # x is player 1 (Crono). A plays x in the first game of a pair.
+            # x is player 1. A plays x in the first game of a pair.
             players = (e2, e1) if swap else (e1, e2)
             gos = (a.go2, a.go1) if swap else (a.go1, a.go2)
             names = ("B", "A") if swap else ("A", "B")

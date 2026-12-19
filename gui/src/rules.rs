@@ -1,12 +1,12 @@
 //! Ataxx rules as SlimeWar plays them: boards from 2x2 to 12x12, player 1
-//! (Crono, 'x') starts in the top-left and bottom-right corners and moves
-//! first, player 2 (Magus, 'o') in the other two.
+//! ('x') starts in the top-left and bottom-right corners and moves
+//! first, player 2 ('o') in the other two.
 //!
 //! The game window needs its own copy of the rules (which squares you may
 //! click, what changes colour); the AI engine has its own. The tests at the
 //! bottom check this code against the engine's `perft` move counts.
 
-/// A side: 1 = Crono ('x'), 2 = Magus ('o'). Kept as the numbers the 2007
+/// A side: 1 = player 1 ('x'), 2 = player 2 ('o'). Kept as the numbers the 2007
 /// code used, because the board stores them directly.
 pub type Side = u8;
 pub const EMPTY: u8 = 0;

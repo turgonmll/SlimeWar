@@ -11,8 +11,8 @@ use std::path::PathBuf;
 
 const USAGE: &str = "Usage: slimewar [options]
   --engine PATH         program for Mike 2007, both players (default: mike-engine next to this program, else on the PATH)
-  --engine1 PATH        the same for player 1 (Crono) only
-  --engine2 PATH        the same for player 2 (Magus) only
+  --engine1 PATH        the same for player 1 only
+  --engine2 PATH        the same for player 2 only
   --claude-engine PATH  program for Claude Net and Sprout (default: claude-engine next to this program, else on the PATH)
   --skin NAME      the slimes' look (jelly, ink, retro)
 Logs and wonlog.txt are written to ~/.local/state/slimewar/ (Windows: %LOCALAPPDATA%\\SlimeWar).";
